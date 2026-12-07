@@ -4,3 +4,7 @@ PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(PROJECT_DIR, "data")
 
 SESSION = "track1"
+
+NUM_BINS = 25
+SAMPLES_PER_BIN = 500
+RANDOM_STATE = 77
