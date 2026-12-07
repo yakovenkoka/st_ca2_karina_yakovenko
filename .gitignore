@@ -1,0 +1,12 @@
+data/
+IMG/
+driving_log.csv
+models/*.keras
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
