@@ -10,3 +10,8 @@ venv/
 .idea/
 .vscode/
 .DS_Store
+
+# uv files
+.python-version
+pyproject.toml
+uv.lock
