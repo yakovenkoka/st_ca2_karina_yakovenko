@@ -4,6 +4,7 @@ import ntpath
 import numpy as np
 import pandas as pd
 from sklearn.utils import shuffle
+from sklearn.model_selection import train_test_split
 
 import config
 
@@ -58,3 +59,24 @@ def balance_data(data, bins):
     print("Remaining: ", len(data))
 
     return data
+
+def load_steering_img(datadir, data):
+    image_path = []
+    steerings = []
+    for i in range(len(data)):
+        indexed_data = data.iloc[i]
+        center, left, right = indexed_data['center'], indexed_data['left'], indexed_data['right']
+        image_path.append(os.path.join(datadir, center.strip()))
+        steerings.append(float(indexed_data['steering']))
+    image_paths = np.asarray(image_path)
+    steerings = np.asarray(steerings)
+    return image_paths, steerings
+
+
+def split_data(data, session):
+    image_paths, steerings = load_steering_img(os.path.join(config.DATA_DIR, session, 'IMG'), data)
+    X_train, X_valid, y_train, y_valid = train_test_split(
+        image_paths, steerings,
+        test_size=config.TEST_SIZE, random_state=config.RANDOM_STATE)
+    print(f"Training samples {len(X_train)}, Validation samples {len(X_valid)}")
+    return X_train, X_valid, y_train, y_valid, image_paths

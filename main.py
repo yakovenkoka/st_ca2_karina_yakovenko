@@ -1,5 +1,7 @@
+import os
+
 import config
-from data import load_data, compute_bins, balance_data
+from data import load_data, balance_data, split_data
 import explore
 
 
@@ -13,6 +15,10 @@ def main():
 
     balanced_data = balance_data(data, bins)
     explore.plot_balanced_data(balanced_data, centre)
+
+    X_train, X_valid, y_train, y_valid, image_paths = split_data(balanced_data, session)
+    print(f"First training image: {X_train[0]} (exists: {os.path.exists(X_train[0])}), steering {y_train[0]:.3f}")
+    explore.plot_validation_training_distribution(y_train, y_valid)
 
 
 if __name__ == "__main__":
