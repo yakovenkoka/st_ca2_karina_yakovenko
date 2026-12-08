@@ -35,6 +35,6 @@ def send_control(steering_angle, throttle):
     sio.emit('steer', data={'steering_angle':steering_angle.__str__(), 'throttle': throttle.__str__()})
 
 if __name__ == '__main__':
-    model = load_model(os.path.join(config.PROJECT_DIR, 'basic_nvidia_model.keras'))
+    model = load_model(os.path.join(config.MODELS_DIR, 'model_v3_generator.keras'))
     app = socketio.WSGIApp(sio, app)
     eventlet.wsgi.server(eventlet.listen(('', 4567)), app)

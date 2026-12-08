@@ -1,5 +1,6 @@
 import cv2
 import numpy as np
+import random
 
 if not hasattr(np, "sctypes"):
     np.sctypes = {
@@ -11,8 +12,7 @@ if not hasattr(np, "sctypes"):
     }
 from imgaug import augmenters as iaa
 
-from preprocess import load_image
-
+from preprocess import load_image, img_preprocess
 
 def zoom(image_to_zoom):
     zoom_func = iaa.Affine(scale=(1, 1.3))
@@ -49,3 +49,20 @@ def random_augment(image_to_augment, steering_angle):
     if np.random.rand() < 0.5:
         augment_image, steering_angle = img_random_flip(augment_image, steering_angle)
     return augment_image, steering_angle
+
+def batch_generator(image_paths, steering_angles, batch_size, is_training):
+    while True:
+        batch_img = []
+        batch_steering = []
+        for i in range(batch_size):
+            random_index = random.randint(0, len(image_paths)-1)
+            if is_training:
+                im, steering = random_augment(image_paths[random_index], steering_angles[random_index])
+            else:
+                im = load_image(image_paths[random_index])
+                steering = steering_angles[random_index]
+
+            img = img_preprocess(im)
+            batch_img.append(img)
+            batch_steering.append(steering)
+        yield (np.asarray(batch_img), np.asarray(batch_steering))
