@@ -17,3 +17,10 @@ IMG_HEIGHT = 66
 IMG_WIDTH = 200
 
 LEARNING_RATE = 0.001
+
+MODEL_NAME = "model_v1"
+MODELS_DIR = os.path.join(PROJECT_DIR, "models")
+BATCH_SIZE = 100
+EPOCHS = 100 
+
+FIGURES_DIR = os.path.join(PROJECT_DIR, "figures")

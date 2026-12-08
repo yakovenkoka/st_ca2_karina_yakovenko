@@ -1,5 +1,6 @@
 data/
 IMG/
+figures/
 driving_log.csv
 models/*.keras
 

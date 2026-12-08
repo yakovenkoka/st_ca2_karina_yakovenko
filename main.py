@@ -4,6 +4,7 @@ import config
 from data import load_data, balance_data, split_data
 from preprocess import apply_preprocessing
 from model import nvidia_model
+from train import train_and_test_model
 import explore
 
 
@@ -28,7 +29,9 @@ def main():
 
     model = nvidia_model()
     model.summary()
-    print(f"Predictions for 10 validation images: {model.predict(X_valid_pre[:10], verbose=0).shape}")
+    train_and_test_model(model, X_train_pre, y_train, X_valid_pre, y_valid)
+
+
 
 if __name__ == "__main__":
     main()
