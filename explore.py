@@ -64,4 +64,4 @@ def display_augmented_and_original(image_paths, steering_angles):
     axs[0].set_title("Original Image " + str(original_steering))
     axs[1].imshow(augmented_image)
     axs[1].set_title("Augmented Image " + str(augmented_steering))
-    finish_plot('5_original_vs_augmented')
+    plt.show()

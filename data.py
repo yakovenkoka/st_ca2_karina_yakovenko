@@ -63,13 +63,26 @@ def balance_data(data, bins):
 def load_steering_img(datadir, data):
     image_path = []
     steerings = []
+    correction = config.STEERING_CORRECTION
+
     for i in range(len(data)):
         indexed_data = data.iloc[i]
+
         center, left, right = indexed_data['center'], indexed_data['left'], indexed_data['right']
+        steering = float(indexed_data['steering'])
+
         image_path.append(os.path.join(datadir, center.strip()))
-        steerings.append(float(indexed_data['steering']))
+        steerings.append(steering)
+
+        image_path.append(os.path.join(datadir, left.strip()))
+        steerings.append(steering + correction)
+
+        image_path.append(os.path.join(datadir, right.strip()))
+        steerings.append(steering - correction)
+
     image_paths = np.asarray(image_path)
     steerings = np.asarray(steerings)
+
     return image_paths, steerings
 
 
