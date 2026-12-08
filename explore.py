@@ -2,6 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 import config
+from preprocess import load_image, img_preprocess
 
 
 def bin_and_plot_data(data):
@@ -25,4 +26,16 @@ def plot_validation_training_distribution(y_train, y_valid):
     axes[0].set_title('Training data')
     axes[1].hist(y_valid, bins=config.NUM_BINS, width=0.05, color='red')
     axes[1].set_title('Validation data')
+    plt.show()
+
+def show_original_and_preprocessed_sample_image(image_paths):
+    image = image_paths[100]
+    original_image = load_image(image)
+    preprocessed_image = img_preprocess(original_image)
+    fig, axes = plt.subplots(1, 2, figsize=(15, 10))
+    fig.tight_layout()
+    axes[0].imshow(original_image)
+    axes[0].set_title("Original Image")
+    axes[1].imshow(preprocessed_image)
+    axes[1].set_title("Preprocessed Image")
     plt.show()

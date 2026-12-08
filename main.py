@@ -2,6 +2,7 @@ import os
 
 import config
 from data import load_data, balance_data, split_data
+from preprocess import apply_preprocessing
 import explore
 
 
@@ -19,6 +20,10 @@ def main():
     X_train, X_valid, y_train, y_valid, image_paths = split_data(balanced_data, session)
     print(f"First training image: {X_train[0]} (exists: {os.path.exists(X_train[0])}), steering {y_train[0]:.3f}")
     explore.plot_validation_training_distribution(y_train, y_valid)
+
+    X_train_pre, X_valid_pre = apply_preprocessing(X_train, X_valid)
+    print(f"Pre-processed training images {X_train_pre.shape}, validation images {X_valid_pre.shape}")
+    explore.show_original_and_preprocessed_sample_image(image_paths)
 
 
 if __name__ == "__main__":
