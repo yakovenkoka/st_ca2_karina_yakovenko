@@ -1,10 +1,12 @@
 import os
+import random
 
 import numpy as np
 import matplotlib.pyplot as plt
 
 import config
 from preprocess import load_image, img_preprocess
+from augment import random_augment
 
 
 def finish_plot(name):
@@ -49,3 +51,17 @@ def show_original_and_preprocessed_sample_image(image_paths):
     axes[1].imshow(preprocessed_image)
     axes[1].set_title("Preprocessed Image")
     plt.show()
+
+def display_augmented_and_original(image_paths, steering_angles):
+    random_index = random.randint(0, len(image_paths) - 1)
+    image = image_paths[random_index]
+    original_steering = steering_angles[random_index]
+    original_image = load_image(image)
+    augmented_image, augmented_steering = random_augment(image, original_steering)
+    fig, axs = plt.subplots(1, 2, figsize=(15, 10))
+    fig.tight_layout()
+    axs[0].imshow(original_image)
+    axs[0].set_title("Original Image " + str(original_steering))
+    axs[1].imshow(augmented_image)
+    axs[1].set_title("Augmented Image " + str(augmented_steering))
+    finish_plot('5_original_vs_augmented')
