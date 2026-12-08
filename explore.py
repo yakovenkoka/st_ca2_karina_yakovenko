@@ -65,3 +65,8 @@ def display_augmented_and_original(image_paths, steering_angles):
     axs[1].imshow(augmented_image)
     axs[1].set_title("Augmented Image " + str(augmented_steering))
     plt.show()
+
+def print_dataset_summary(data):
+    print("\n=== Dataset summary ===")
+    print(data.groupby('session').size().to_string())
+    print(f"Total frames: {len(data)}")

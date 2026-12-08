@@ -14,24 +14,25 @@ def path_leaf(path):
     return tail
 
 
-def load_data(session):
-    datadir = os.path.join(config.DATA_DIR, session)
-
-    columns = ['center', 'left', 'right', 'steering',
-               'throttle', 'reverse', 'speed']
-
-    data = pd.read_csv(
-        os.path.join(datadir, 'driving_log.csv'),
-        names=columns
-    )
-
+def load_data(session_dir):
+    columns = ['center', 'left', 'right', 'steering', 'throttle', 'reverse', 'speed']
+    data = pd.read_csv(os.path.join(session_dir, 'driving_log.csv'), names=columns)
     pd.set_option('display.width', None)
-
     data['center'] = data['center'].apply(path_leaf)
     data['left'] = data['left'].apply(path_leaf)
     data['right'] = data['right'].apply(path_leaf)
-
+    data['img_dir'] = os.path.join(session_dir, 'IMG')
     return data
+
+def load_sessions(session_names):
+    frames = []
+    for name in session_names:
+        session = load_data(os.path.join(config.DATA_DIR, name))
+        session['session'] = name
+        print(f"{name}: {len(session)} frames")
+        frames.append(session)
+
+    return pd.concat(frames, ignore_index=True)
 
 
 def compute_bins(data):
@@ -60,15 +61,16 @@ def balance_data(data, bins):
 
     return data
 
-def load_steering_img(datadir, data):
+def load_steering_img(data):
     image_path = []
     steerings = []
     correction = config.STEERING_CORRECTION
 
     for i in range(len(data)):
         indexed_data = data.iloc[i]
-
         center, left, right = indexed_data['center'], indexed_data['left'], indexed_data['right']
+        datadir = indexed_data['img_dir']
+
         steering = float(indexed_data['steering'])
 
         image_path.append(os.path.join(datadir, center.strip()))
@@ -86,8 +88,8 @@ def load_steering_img(datadir, data):
     return image_paths, steerings
 
 
-def split_data(data, session):
-    image_paths, steerings = load_steering_img(os.path.join(config.DATA_DIR, session, 'IMG'), data)
+def split_data(data):
+    image_paths, steerings = load_steering_img(data)
     X_train, X_valid, y_train, y_valid = train_test_split(
         image_paths, steerings,
         test_size=config.TEST_SIZE, random_state=config.RANDOM_STATE)
