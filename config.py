@@ -3,10 +3,10 @@ import os
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(PROJECT_DIR, "data")
 
-SESSIONS = ["track1", "track2"]
+SESSIONS = ["track1", "track2", "track2_reverse"]
 
 NUM_BINS = 25
-SAMPLES_PER_BIN = 500
+SAMPLES_PER_BIN = 800
 RANDOM_STATE = 77
 
 TEST_SIZE = 0.2
@@ -18,13 +18,16 @@ IMG_WIDTH = 200
 
 LEARNING_RATE = 0.001
 
-MODEL_NAME = "model_v5_multi_session"
+MODEL_NAME = "model_v8_bin800"
 MODELS_DIR = os.path.join(PROJECT_DIR, "models")
 BATCH_SIZE = 100
 EPOCHS = 20
-STEPS_PER_EPOCH = 100
+STEPS_PER_EPOCH = 200
 VALIDATION_STEPS = 100
 
 STEERING_CORRECTION = 0.2
+
+BRAKE_FACTOR = 1.0 
+MIN_CORNER_SPEED = 12
 
 FIGURES_DIR = os.path.join(PROJECT_DIR, "figures")

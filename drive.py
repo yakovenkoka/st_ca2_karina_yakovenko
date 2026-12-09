@@ -13,7 +13,7 @@ from preprocess import img_preprocess
 
 sio = socketio.Server()
 app = Flask(__name__)
-SPEED_LIMIT = 10
+SPEED_LIMIT = 40
 
 @sio.on('telemetry')
 def telemetry(sid, data):
@@ -22,8 +22,9 @@ def telemetry(sid, data):
     image = img_preprocess(image)
     image = np.array([image])
     speed = float(data['speed'])
-    throttle = 1.0 - speed/SPEED_LIMIT
     steering_angle = float(model.predict(image, verbose=0)[0][0])
+    target_speed = max(config.MIN_CORNER_SPEED, SPEED_LIMIT * (1 - config.BRAKE_FACTOR * abs(steering_angle)))
+    throttle = max(-1.0, 1.0 - speed/target_speed)
     send_control(steering_angle, throttle)
 
 @sio.on('connect')
