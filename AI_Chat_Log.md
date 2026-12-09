@@ -2,7 +2,7 @@
 
 ## Prompt 1
 
-> dont reference my project, explain in general
+> how to make a path relative to the project instead of hardcoding one in python?
 
 ### Response
 
